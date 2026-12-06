@@ -17,6 +17,11 @@ html { background: url('ni.webp') no-repeat center center / 10% fixed; }
   <li><a href="https://lipupona.net">lipu pona</a></li>
   <li><a href="https://pona.la">pona.la</a></li>
 </ul>
+<style>
+  .hidden {
+    display: none;
+  }
+</style>
 <script>
     const searchInput = document.getElementById('terms');
     const listItems = document.querySelectorAll('#links li');
@@ -25,7 +30,7 @@ html { background: url('ni.webp') no-repeat center center / 10% fixed; }
       const query = event.target.value.toLowerCase();
       listItems.forEach((item) => {
         const linkText = item.textContent.toLowerCase();
-        item.classList.toggle('hidden', !linkText.includes(terms));
+        item.classList.toggle('hidden', !linkText.includes(query));
       });
     });
 </script>
