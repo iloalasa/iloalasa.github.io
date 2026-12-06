@@ -7,25 +7,25 @@ html { background: url('ni.webp') no-repeat center center / 10% fixed; }
 (_) | ___     __ _| | __ _ ___  __ _
 | | |/ _ \   / _` | |/ _` / __|/ _` |
 | | | (_) | | (_| | | (_| \__ \ (_| |
-|_|_|\___/   \__,_|_|\__,_|___/\__,_|</pre>
+|_|_|\___/   \__,_|_|\__,_|___/\__,_|
+                   pali li pini ala</pre>
 </h1>
   <input type="text" id="terms">
-  <button type="button" id="enter">pana</button>
 </div>
-<ul id="results">
+<ul id="links">
   <li><a href="https://tokipona.net">tokipona.net</a></li>
-  <li><a href="lipupona.net">lipu pona</a></li>
-  <li><a href="pona.la">pona.la</a></li>
+  <li><a href="https://lipupona.net">lipu pona</a></li>
+  <li><a href="https://pona.la">pona.la</a></li>
 </ul>
 <script>
     const searchInput = document.getElementById('terms');
-    const listItems = document.querySelectorAll('#results li');
+    const listItems = document.querySelectorAll('#links li');
 
     searchInput.addEventListener('input', (event) => {
       const query = event.target.value.toLowerCase();
       listItems.forEach((item) => {
         const linkText = item.textContent.toLowerCase();
-        item.classList.toggle('hidden', !linkText.includes(query));
+        item.classList.toggle('hidden', !linkText.includes(terms));
       });
     });
 </script>
