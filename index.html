@@ -15,15 +15,15 @@ html { background: url('ni.webp') no-repeat center center / 10% fixed; }
   <a href="https://forms.gle/xptXUhKNJQWWLYzD7" target="_blank">o pana e ma linluwi sin a!</a>
 </div>
 <ul id="links">
-  <li><a href="https://tokipona.net">tokipona.net</a></li>
-  <li><a href="https://lipu.pona.la">lipu Lapo</a></li>
-  <li><a href="https://lipupona.net">lipu pona</a></li>
-  <li><a href="https://pona.la">pona.la</a></li>
-  <li><a href="https://iloalasa.github.io">ilo alasa</a></li>
+  <li><a href="https://tokipona.net">tokipona.net</a><br>lipu linluwi pi kulupu toki pona</li>
+  <li><a href="https://lipu.pona.la">lipu Lapo</a><br>kulupu pi lipu ali pi toki pona</li>
+  <li><a href="https://lipupona.net">lipu pona</a><br>sona pi toki pona lon toki Inli</li>
+  <li><a href="https://pona.la">pona.la</a>kulupu pi lipu linluwi toki pona</li>
+  <li><a href="https://iloalasa.github.io">ilo alasa</a>ilo ni a!</li>
   <li><a href="https://reddit.com/r/tokipona/">lipu Wesi pi toki pona</a><br><a href="https://reddit.com/r/tokiponataso">lipu Wesi pi toki pona taso</a></li>
   <li><a href="https://tok.wikipedia.org">lipu wikipesija</a></li>
   <li><a href="https://linku.la">lipu Linku</a></li>
-  <li><a href="https://nimi.li">nimi.li</a></li>
+  <li><a href="https://nimi.li">nimi.li</a><br>sona pi nimi pi toki pona</li>
 </ul>
 <style>
   .hidden {
@@ -33,7 +33,7 @@ html { background: url('ni.webp') no-repeat center center / 10% fixed; }
 <script>
     const searchInput = document.getElementById('terms');
     const listItems = document.querySelectorAll('#links li');
-
+    item.classList.toggle('hidden');
     searchInput.addEventListener('input', (event) => {
       const query = event.target.value.toLowerCase();
       listItems.forEach((item) => {
