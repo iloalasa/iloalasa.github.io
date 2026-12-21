@@ -1,3 +1,65 @@
-<h1>o kute pona!</h1>
-<p>lon ni la, sina ken kute e kulupu kalama mute.</p><br><br>
-<p>kama la kulupu kalama sin li kama.</p>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ilo mu</title>
+  <h1>o kute pona!</h1>
+</head>
+<body>
+  <button id="tuneInBtn">mu!</button>
+  <div class="status" id="nowPlaying"></div>
+  <audio id="radioPlayer"></audio>
+
+  <script>
+    // 1. Define your playlist with exact durations (in seconds)
+    const playlist = [
+      { title: "kili ike tan tbodt", src: "kiliike.m4a", duration: 225 },
+      { title: "pona o lon tenpo sewi tan jan Ke Tami",   src: "pol.m4a", duration: 40 },
+      { title: "o awen e tenpo pini tan jan Ke Tami",  src: "oaetp.m4a", duration: 140 }
+    ];
+
+    const player = document.getElementById('radioPlayer');
+    const tuneInBtn = document.getElementById('tuneInBtn');
+    const statusText = document.getElementById('nowPlaying');
+
+    // Calculate total loop length in seconds
+    const totalLoopDuration = playlist.reduce((sum, track) => sum + track.duration, 0);
+
+    function syncAndPlay() {
+      // 2. Get current global time in seconds
+      const nowInSeconds = Math.floor(Date.now() / 1000);
+      
+      // 3. Find where we are in the current loop
+      let loopPosition = nowInSeconds % totalLoopDuration;
+
+      // 4. Determine which track is playing and at what second
+      let currentTrack = null;
+      let trackOffset = 0;
+
+      for (let track of playlist) {
+        if (loopPosition < track.duration) {
+          currentTrack = track;
+          trackOffset = loopPosition;
+          break;
+        }
+        loopPosition -= track.duration;
+      }
+
+      // 5. Load the track, jump to the live timestamp, and play
+      player.src = currentTrack.src;
+      player.currentTime = trackOffset;
+      player.play();
+      
+      statusText.textContent = currentTrack.title;
+    }
+
+    // Browsers require a user click before playing audio
+    tuneInBtn.addEventListener('click', syncAndPlay);
+
+    // Automatically advance to the next song when the current one finishes
+    player.addEventListener('ended', syncAndPlay);
+  </script>
+<p>jan pali pi kalama musi ni mute li pana e kalama ona tawa mi ali kepeken nasin Creative Commons Attribution. pona tawa ona!</p>
+</body>
+</html>
