@@ -1,0 +1,38 @@
+html {
+  background: url('ni.webp') no-repeat center center / min(10vw, 120px) fixed;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+}
+
+nav {
+  margin-bottom: 1rem;
+}
+
+main {
+  max-width: 50rem;
+  margin: 0 auto;
+}
+
+.search-panel {
+  display: grid;
+  place-items: center;
+  min-height: 80vh;
+  text-align: center;
+}
+
+.ascii-art {
+  max-width: 100%;
+  overflow-x: auto;
+  text-align: left;
+}
+
+#terms {
+  margin: 0.5rem 0;
+}
+
+[hidden] {
+  display: none;
+}
